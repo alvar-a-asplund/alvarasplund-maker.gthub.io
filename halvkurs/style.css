@@ -1,0 +1,60 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+}
+
+header,main,footer{
+    border: 3px solid black;
+    padding: 3%;
+    min-height: 10vh;
+}
+
+.card{
+    border: 5px solid greenyellow;
+    display: grid;    
+}
+
+nav{
+    border: 1px solid gray;
+    display: grid;
+}
+
+a{
+    text-decoration: none;
+    color: black;
+}
+a:hover{
+    color: rgb(4, 4, 192);
+}
+button{
+    display: grid;
+    justify-items: center;
+    border: 1px solid black;
+}
+
+.hidden{
+    display: none;
+}
+
+img{
+    display: block;
+    width: 100%;
+}
+
+.imgbox{
+    overflow: hidden;
+    padding: 0;
+}
+
+@media(min-width:600px){
+    button{
+        display: none;
+    }
+    .card{
+        grid-template-columns: 1fr 1.5fr;
+    }
+    .txt{
+        display: grid;
+        border: 1px solid brown;
+    }
+}
