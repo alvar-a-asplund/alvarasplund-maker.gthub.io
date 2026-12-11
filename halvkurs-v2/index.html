@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUSIC RATINGS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+
+<body>
+    <header>
+        <div class="buttonDiv2">
+            <a href="/music" hx-get="comp/musica.html" hx-target="main"
+                onclick="ToggleMenu('.buttonDiv2'), ToggleMenu('nav'), ToggleMenu('.homeDiv')">ALBUM</a>
+        </div>
+        <nav class="buttonDiv hidden">
+            <button onclick="ClassSearch('content')">
+                Show All
+            </button>
+            <button onclick="ClassSearch('industrial')">
+                INDUSTRIAL
+            </button>
+            <button onclick="ClassSearch('noise')">
+                NOISE
+            </button>
+            <button onclick="ClassSearch('expirimental')">
+                EXPIRIMENTAL
+            </button>
+            <button onclick="ClassSearch('glitch-hop')">
+                GLITCH-HOP
+            </button>
+            <button onclick="ClassSearch('abstract')">
+                ABSTRACT
+            </button>
+
+        </nav>
+        <div class="homeDiv hidden">
+            <a href="/" hx-get="comp/home.html" hx-target="main" onclick="ToggleMenu('.buttonDiv2'), ToggleMenu('nav'), ToggleMenu('.homeDiv')">HOME</a>
+        </div>
+        
+        <!-- <div class="hidden content">Showing All</div>
+        <div class="industrial hidden current">Industrial</div>
+        <div class="noise hidden current">Noise</div>
+        <div class="expirimental hidden current">Expirimental</div>
+        <div class="glitch-hop hidden current">Glitch-Hop</div>
+        <div class="abstract hidden current">Abstract</div> -->
+
+    </header>
+    <main hx-get="comp/home.html" hx-trigger="load">
+        
+    </main>
+    <footer>
+        <h2>Enbart bra musik på denna websida!!</h2>
+    </footer>
+</body>
+
+<script>
+    function ClassSearch(s) {
+
+        s = s.toLowerCase();
+        console.log(s);
+        const divs = document.querySelectorAll(".content");
+
+        for (let div of divs) {
+            div.classList.add("hidden");
+            if (div.classList.contains(s)) {
+                div.classList.remove("hidden");
+                console.log(div);
+            }
+
+        }
+    }
+    function ToggleMenu(i) {
+        document.querySelector(i).classList.toggle("hidden")
+    }
+</script>
+
+</html>
